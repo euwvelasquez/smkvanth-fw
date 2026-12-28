@@ -33,4 +33,4 @@ jobs:
         with:
           name: smkvanth-smk37
           path: saida/*.bin
-          if-no-files-found: 
+          if-no-files-found: error
