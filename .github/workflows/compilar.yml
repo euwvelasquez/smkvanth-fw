@@ -2,6 +2,41 @@ name: Compilar SMKVANTH
 on:
   workflow_dispatch:
   push:
+    paths: ["smkvanth-fw-fontes.zip", ".github/workflows/compilar.yml"]
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: unzip -q smkvanth-fw-fontes.zip -d src
+      - run: sh base/tools/get_toolchain.sh "$HOME/.jieli"
+        working-directory: src
+      - run: |
+          export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain"
+          mkdir -p ../saida
+          gera() {
+            nome=$1; shift
+            python sim/compila_linux.py --sem-banco --ble --pendrive "$@"
+            cp app/build/smk37/stage37.bin "../saida/$nome.bin"
+          }
+          gera completo
+          gera sem-rhodes --sem-rhodes
+          gera sem-orgao --sem-orgao
+          gera basico --sem-rhodes --sem-orgao
+          cp app/build/smk37/loader/ota.bin ../saida/ota.bin
+        working-directory: src
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smkvanth-smk37
+          path: saida/*.bin
+          if-no-files-found: errorname: Compilar SMKVANTH
+on:
+  workflow_dispatch:
+  push:
     paths: ["smkvanth-fw-fontes.zip"]
 jobs:
   compilar:
