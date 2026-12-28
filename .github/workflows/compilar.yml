@@ -33,27 +33,4 @@ jobs:
         with:
           name: smkvanth-smk37
           path: saida/*.bin
-          if-no-files-found: errorname: Compilar SMKVANTH
-on:
-  workflow_dispatch:
-  push:
-    paths: ["smkvanth-fw-fontes.zip"]
-jobs:
-  compilar:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install pillow
-      - run: unzip -q smkvanth-fw-fontes.zip -d src
-      - run: sh base/tools/get_toolchain.sh "$HOME/.jieli"
-        working-directory: src
-      - run: JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" python sim/compila_linux.py --sem-banco --ble --pendrive
-        working-directory: src
-      - uses: actions/upload-artifact@v4
-        with:
-          name: smkvanth-smk37
-          path: src/app/build/smk37/*.bin
-          if-no-files-found: error
+          if-no-files-found: 
