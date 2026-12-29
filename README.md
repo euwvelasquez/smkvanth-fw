@@ -1,16 +1,9 @@
 # SMKVANTH
 
-Firmware de teste para o controlador **M-VAVE SMK-37 PRO**, da VANTH. Identidade visual própria e o recurso **Ataque e Eco**.
+Firmware de teste para o controlador **M-VAVE SMK-37 PRO**, da VANTH, com identidade visual e animação de ligar próprias.
 
 > **Ainda não foi testado em um teclado de verdade.** Compila e roda no simulador. Gravar firmware altera o aparelho:
 > faça um backup antes e use por sua conta e risco. Projeto sem ligação com a M-VAVE.
-
-## Ataque e Eco
-Cada nota do timbre (o ataque) ganha um eco sintetizado que entra logo depois e fica soando.
-
-- **GLOBE**, seta direita duas vezes: **K1** escolhe o eco, **K2** a Metamorfose (mistura), **K3** a duração.
-- Com o eco ligado, a **roda MOD** controla a Metamorfose.
-- Ecos: Vision, Awareness, Nature, Temperance, Honor, Vidro e Abismo.
 
 ## Compilar
 O GitHub Actions compila o que está em `smkvanth-fw-fontes.zip` (aba **Actions**) e entrega o artefato `smkvanth-smk37`.
